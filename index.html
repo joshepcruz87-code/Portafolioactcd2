@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evidencias de Cultura Digital 2</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:     #7C3AED;
+      --purple-dark:#4C1D95;
+      --purple-mid: #A78BFA;
+      --green:      #10B981;
+      --green-light:#6EE7B7;
+      --white:      #F9FAFB;
+      --gray:       #1E1B2E;
+      --gray-mid:   #2D2A40;
+      --gray-light: #3D3A55;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--gray);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ─── HERO / PORTADA ─────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Grid background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,58,237,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,.12) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 0;
+    }
+
+    /* Radial glow center */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(124,58,237,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 20%, rgba(16,185,129,.12) 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      z-index: 0;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .orb-1 { width:320px; height:320px; background: var(--purple); top:-80px; left:-80px; }
+    .orb-2 { width:200px; height:200px; background: var(--green);  bottom:40px; right:60px; animation-delay:3s; }
+    .orb-3 { width:140px; height:140px; background: var(--purple-mid); bottom:100px; left:20%; animation-delay:5s; }
+
+    @keyframes drift {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-30px) scale(1.08); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(124,58,237,.2);
+      border: 1px solid rgba(167,139,250,.3);
+      border-radius: 999px;
+      padding: .35rem 1rem;
+      font-size: .75rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--purple-mid);
+      letter-spacing: .08em;
+      margin-bottom: 1.8rem;
+    }
+    .badge span { width:7px; height:7px; background:var(--green); border-radius:50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--white);
+    }
+    .hero-title .accent {
+      background: linear-gradient(135deg, var(--purple-mid), var(--green-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 1rem;
+      font-size: .85rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--green-light);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-desc {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: rgba(249,250,251,.55);
+      max-width: 480px;
+      margin-inline: auto;
+      line-height: 1.7;
+    }
+
+    /* Scroll indicator */
+    .scroll-down {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(249,250,251,.35);
+      font-size: .7rem;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: .1em;
+    }
+    .scroll-down .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(124,58,237,.7), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── SECTION TAREAS ─────────────────────────────── */
+    .section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .section-header h2 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .section-header p {
+      margin-top: .6rem;
+      font-size: .9rem;
+      color: rgba(249,250,251,.45);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Divider line */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      border-radius: 99px;
+      margin: 1rem auto 0;
+    }
+
+    /* ─── CARD GRID ──────────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--gray-mid);
+      border: 1px solid rgba(124,58,237,.2);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124,58,237,.55);
+      box-shadow: 0 20px 50px rgba(124,58,237,.2);
+    }
+
+    /* Image placeholder */
+    .card-img {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      background: var(--gray-light);
+    }
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+      opacity: .8;
+    }
+    .card:hover .card-img img { transform: scale(1.05); opacity: 1; }
+
+    /* Image placeholder when no image */
+    .card-img .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gray-light), var(--purple-dark));
+      font-size: 3rem;
+      opacity: .6;
+    }
+
+    /* Tag overlay */
+    .card-tag {
+      position: absolute;
+      top: .75rem;
+      left: .75rem;
+      background: rgba(16,185,129,.15);
+      border: 1px solid rgba(16,185,129,.35);
+      color: var(--green-light);
+      font-size: .65rem;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: .08em;
+      padding: .2rem .65rem;
+      border-radius: 999px;
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .card-num {
+      font-size: .7rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--purple-mid);
+      letter-spacing: .1em;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--white);
+    }
+
+    .card-desc {
+      font-size: .875rem;
+      color: rgba(249,250,251,.5);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .65rem 1.4rem;
+      font-size: .82rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: .03em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .25s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), #6D28D9);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(124,58,237,.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6D28D9, var(--purple-dark));
+      box-shadow: 0 6px 20px rgba(124,58,237,.5);
+      transform: translateY(-1px);
+    }
+    .btn-primary::after { content: '→'; }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: .75rem;
+      font-family: 'Space Mono', monospace;
+      color: rgba(249,250,251,.2);
+      border-top: 1px solid rgba(124,58,237,.1);
+    }
+    footer span { color: var(--green); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ PORTADA ══════════════ -->
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="badge"><span></span> 2026 · Activo</div>
+      <h1 class="hero-title">
+        Portafolio de<br><span class="accent">Cultura Digital 2</span>
+      </h1>
+       <p class="hero-sub">2do Semestre de IA</p>
+       <p class="hero-sub">Por Joshep Sady</p>
+       <p class="hero-sub"><a target="_blank"href="https://www.facebook.com/share/194KrGF23p/">Facebook</a></p>
+       <p class="hero-sub"><a target="_blank"href="https://www.instagram.com/yukkikenyu?igsh=MTNrbGNuamFlbWJveg==">Instagram</a></p>
+       <p class="hero-sub"><a target="_blank"href="https://www.tiktok.com/@oqkdks?_r=1&_t=ZS-94epwhDlL3E">Tiktok</a></p>
+      <p class="hero-desc">
+        Colección de tareas y proyectos desarrollados a lo largo del semestre, explorando las intersecciones entre tecnología, creatividad e inteligencia artificial.
+      </p>
+    </div>
+
+    <div class="scroll-down">
+      <div class="line"></div>
+      VER TAREAS
+    </div>
+  </section>
+
+  <!-- ══════════════ TAREAS ══════════════ -->
+  <main class="section">
+    <div class="section-header">
+      <h2>Mis <em>Tareas</em></h2>
+      <p>// cultura_digital_2 / semestre_2 / IA</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- CARD 1 -->
+      <article class="card">
+        <div class="card-img">
+          <!-- Reemplaza el src con tu imagen real -->
+          <img src="tim.jfif" alt="Tarea 1">
+          <span class="card-tag">UNIDAD 1</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_01</span>
+          <h3 class="card-title">El padre del internet</h3>
+          <p class="card-desc">Tim berner lee es considerado el padre del internet.</p>
+          <a href="tim-berners-lee.html" class="btn btn-primary">Ver tarea </a>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="lenguajes.jfif" alt="Tarea 2">
+          <span class="card-tag">UNIDAD 1</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_02</span>
+          <h3 class="card-title">Lenguajes de diseño y programacion.</h3>
+          <p class="card-desc">Algunos lenguajes de diseño y programacion.</p>
+          <a href="lenguajes-diseno-programacion.html" class="btn btn-primary">Ver tarea </a>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="html5.png" alt="Tarea 3">
+          <span class="card-tag">UNIDAD 2</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_03</span>
+          <h3 class="card-title">Guia de HTML5.</h3>
+          <p class="card-desc">una guia sobre HTML5 muy buena para aprender</p>
+          <a href="guia-html5.html" class="btn btn-primary">Ver tarea </a>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="css3.png" alt="Tarea 4">
+          <span class="card-tag">UNIDAD 2</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_04</span>
+          <h3 class="card-title">Guia de CSS3</h3>
+          <p class="card-desc">Una guia buena para aprender css3</p>
+          <a href="guia-css3.html" class="btn btn-primary">Ver tarea </a>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="descarga.jpg" alt="Tarea 1">
+          <span class="card-tag">UNIDAD 1</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_05</span>
+          <h3 class="card-title">Practica con HTML y CSS</h3>
+          <p class="card-desc">En esta practica se hace el uso de la estructura basica de HTMl y CSS, para familiarizarse con la escritura de codigo</p>
+          <a href="https://joshepcruz87-code.github.io/Practica.HTML/" class="btn btn-primary">Ver tarea </a>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="descargas.jpg" alt="Tarea 6">
+          <span class="card-tag">UNIDAD 2</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_06</span>
+          <h3 class="card-title">Conceptos generales de python</h3>
+          <p class="card-desc">Tarea sobre los conceptos generales y mas importantes de python</p>
+          <a href="tarea-python.html" class="btn btn-primary">Ver tarea </a>
+        </div>
+      </article>
+<!-- CARD 7 -->
+      <article class="card">
+        <div class="card-img">
+          <img src="arduino2.png" alt="Tarea 7">
+          <span class="card-tag">UNIDAD 2</span>
+        </div>
+        <div class="card-body">
+          <span class="card-num">// TAREA_07</span>
+          <h3 class="card-title">Arduino</h3>
+          <p class="card-desc">Tarea sobre los sensores y demas hardware compatible con arduino</p>
+          <a href="arduino_tarea.html" class="btn btn-primary">Ver tarea </a>
+      </article>
+    </div>
+
+      
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    Portafolio de Cultura Digital 2 &nbsp;·&nbsp; 2do Semestre de IA &nbsp;·&nbsp; Hecho con <span>♥</span>
+  </footer>
+
+</body>
+</html>

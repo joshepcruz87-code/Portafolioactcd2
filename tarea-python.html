@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarea — Conceptos Generales de Python</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #fdf8f0;
+      --surface:  #ffffff;
+      --surface2: #f5f0e8;
+      --yellow:   #f7c325;
+      --yellow2:  #ffe88a;
+      --blue:     #1a1f5e;
+      --blue2:    #2d348f;
+      --green:    #22c55e;
+      --green2:   #dcfce7;
+      --red:      #ef4444;
+      --red2:     #fee2e2;
+      --orange:   #f97316;
+      --text:     #1a1f5e;
+      --muted:    #6b7280;
+      --border:   #e5ddd0;
+      --radius:   14px;
+      --mono:     'Space Mono', monospace;
+      --sans:     'Nunito', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+    header {
+      background: var(--blue);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+    .logo-header .py { background: var(--yellow); color: var(--blue); padding: 3px 8px; border-radius: 6px; font-size: 0.85rem; }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.5rem 1.2rem;
+      border: 2px solid var(--yellow);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--yellow);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-back:hover { background: var(--yellow); color: var(--blue); transform: translateY(-1px); }
+    .btn-back svg { width: 15px; height: 15px; }
+
+    /* ── HERO ─────────────────────────────── */
+    .hero {
+      background: var(--blue);
+      padding: 3.5rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(247,195,37,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(247,195,37,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(247,195,37,0.15);
+      border: 1px solid rgba(247,195,37,0.4);
+      color: var(--yellow);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.08em;
+    }
+    .hero h1 {
+      font-family: var(--sans);
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p { color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 520px; margin: 0 auto 2rem; }
+
+    /* SCORE BAR */
+    .score-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 0.6rem 1.4rem;
+    }
+    .score-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+    .score-val { font-family: var(--mono); font-size: 1.3rem; font-weight: 700; color: var(--yellow); }
+
+    /* ── MAIN ─────────────────────────────── */
+    main {
+      max-width: 820px;
+      margin: -2rem auto 0;
+      padding: 0 1.5rem 5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* SECTION CARD */
+    .section-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(26,31,94,0.07);
+    }
+
+    .section-card-header {
+      background: var(--blue);
+      color: white;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-icon {
+      width: 38px; height: 38px;
+      background: var(--yellow);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .section-card-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .section-card-header p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      margin-top: 1px;
+    }
+    .section-pts {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--yellow);
+      background: rgba(247,195,37,0.1);
+      border: 1px solid rgba(247,195,37,0.3);
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .section-body { padding: 1.5rem; }
+
+    /* PREGUNTAS */
+    .question-block { margin-bottom: 1.75rem; }
+    .question-block:last-child { margin-bottom: 0; }
+
+    .q-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 0.75rem;
+    }
+    .q-num {
+      background: var(--blue);
+      color: white;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .q-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .q-sub { font-size: 0.82rem; color: var(--muted); font-weight: 400; display: block; margin-top: 2px; }
+
+    /* OPCIONES MULTIPLE */
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font-size: 0.9rem;
+      font-weight: 600;
+      user-select: none;
+    }
+    .option:hover { border-color: var(--blue); background: #f0f1ff; }
+    .option input[type="radio"] { accent-color: var(--blue); width: 16px; height: 16px; flex-shrink: 0; }
+    .option.correct { border-color: var(--green); background: var(--green2); color: #166534; }
+    .option.wrong   { border-color: var(--red); background: var(--red2); color: #991b1b; }
+    .option.reveal  { border-color: var(--green); background: var(--green2); color: #166534; }
+
+    /* TEXTO LIBRE */
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      resize: vertical;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+    textarea:focus, input[type="text"]:focus { border-color: var(--blue); }
+    textarea.correct-field { border-color: var(--green); background: var(--green2); }
+    textarea.wrong-field   { border-color: var(--red); background: var(--red2); }
+
+    /* COMPLETAR CÓDIGO */
+    .code-complete {
+      background: #1a1f5e;
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.9;
+      color: #abb2bf;
+      white-space: pre-wrap;
+    }
+    .code-complete .blank {
+      display: inline-block;
+      background: rgba(247,195,37,0.2);
+      border-bottom: 2px solid var(--yellow);
+      min-width: 80px;
+      padding: 0 4px;
+      border-radius: 4px 4px 0 0;
+    }
+    .code-complete input.blank-input {
+      display: inline-block;
+      width: 90px;
+      background: rgba(247,195,37,0.15);
+      border: none;
+      border-bottom: 2px solid var(--yellow);
+      border-radius: 4px 4px 0 0;
+      color: var(--yellow);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0 4px;
+      outline: none;
+      text-align: center;
+      vertical-align: baseline;
+    }
+    .kw  { color: #c678dd; }
+    .fn  { color: #61afef; }
+    .str { color: #98c379; }
+    .nm  { color: #d19a66; }
+    .cm  { color: #5c6370; font-style: italic; }
+
+    /* FEEDBACK */
+    .feedback {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .feedback.show { display: flex; align-items: flex-start; gap: 8px; }
+    .feedback.ok  { background: var(--green2); color: #166534; border: 1px solid #86efac; }
+    .feedback.bad { background: var(--red2);   color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* VERIFY BTN */
+    .btn-verify {
+      margin-top: 0.75rem;
+      padding: 0.55rem 1.3rem;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-verify:hover { background: var(--blue2); transform: translateY(-1px); }
+    .btn-verify:active { transform: scale(0.97); }
+
+    /* RELACIONAR */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      padding: 0.6rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+      text-align: center;
+    }
+    .match-item.term { background: var(--blue); color: white; border-color: var(--blue); }
+    .match-select { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; background: var(--bg); color: var(--text); outline: none; cursor: pointer; }
+    .match-select:focus { border-color: var(--blue); }
+
+    /* SEPARADOR */
+    .divider {
+      border: none;
+      border-top: 1.5px dashed var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* SUBMIT FINAL */
+    .submit-area {
+      text-align: center;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 24px rgba(26,31,94,0.07);
+    }
+    .submit-area h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--blue); }
+    .submit-area p  { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .btn-submit {
+      padding: 0.85rem 2.5rem;
+      background: var(--yellow);
+      color: var(--blue);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: -0.01em;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(247,195,37,0.4); }
+
+    /* RESULT PANEL */
+    #result-panel {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    #result-panel.show { display: block; }
+    .result-grade {
+      font-family: var(--mono);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .result-msg { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .result-sub { font-size: 0.85rem; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1.5px solid var(--border);
+    }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+
+    @media(max-width: 560px) {
+      .match-grid { grid-template-columns: 1fr; }
+      header { padding: 0.75rem 1rem; }
+      .hero { padding: 2.5rem 1rem 4rem; }
+      main { padding: 0 1rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-header">
+    <span class="py">PY</span>
+    Conceptos Generales
+  </div>
+  <a class="btn-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+    </svg>
+    Regresar al Portafolio
+  </a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-badge">TAREA · PYTHON BÁSICO</span>
+  <h1>Conceptos Generales<br>de <span>Python</span></h1>
+  <p>Responde cada sección para reforzar tu comprensión de los fundamentos del lenguaje.</p>
+  <div class="score-wrap">
+    <span class="score-label">Puntuación</span>
+    <span class="score-val" id="live-score">0 / 30 pts</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ SECCIÓN 1: OPCIÓN MÚLTIPLE ══ -->
+  <div class="section-card">
+    <div class="section-card-header">
+      <div class="section-icon">🐍</div>
+      <div>
+        <h2>Sección 1 — Opción Múltiple</h2>
+        <p>Selecciona la respuesta correcta para cada pregunta.</p>
+      </div>
+      <span class="section-pts">10 pts</span>
+    </div>
+    <div class="section-body">
+
+      <!-- P1 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">P1</span>
+          <span class="q-text">¿Cuál de los siguientes <em>NO</em> es un tipo de dato primitivo en Python?
+            <span class="q-sub">Elige la opción correcta.</span>
+          </span>
+        </div>
+        <div class="options" data-answer="d" data-id="p1">
+          <label class="option"><input type="radio" name="p1" value="a"> int</label>
+          <label class="option"><input type="radio" name="p1" value="b"> str</label>
+          <label class="option"><input type="radio" name="p1" value="c"> float</label>
+          <label class="option"><input type="radio" name="p1" value="d"> array</label>
+        </div>
+        <div class="feedback" id="fb-p1"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- P2 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">P2</span>
+          <span class="q-text">¿Qué función se usa para mostrar texto en la consola?</span>
+        </div>
+        <div class="options" data-answer="b" data-id="p2">
+          <label class="option"><input type="radio" name="p2" value="a"> console.log()</label>
+          <label class="option"><input type="radio" name="p2" value="b"> print()</label>
+          <label class="option"><input type="radio" name="p2" value="c"> echo()</label>
+          <label class="option"><input type="radio" name="p2" value="d"> display()</label>
+        </div>
+        <div class="feedback" id="fb-p2"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- P3 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">P3</span>
+          <span class="q-text">¿Qué símbolo se usa para comentarios de una sola línea en Python?</span>
+        </div>
+        <div class="options" data-answer="c" data-id="p3">
+          <label class="option"><input type="radio" name="p3" value="a"> //</label>
+          <label class="option"><input type="radio" name="p3" value="b"> /*</label>
+          <label class="option"><input type="radio" name="p3" value="c"> #</label>
+          <label class="option"><input type="radio" name="p3" value="d"> --</label>
+        </div>
+        <div class="feedback" id="fb-p3"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- P4 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">P4</span>
+          <span class="q-text">¿Cuál es el resultado de <code style="font-family:var(--mono);background:#f0f0f0;padding:2px 6px;border-radius:4px;">type(3.14)</code> en Python?</span>
+        </div>
+        <div class="options" data-answer="b" data-id="p4">
+          <label class="option"><input type="radio" name="p4" value="a"> &lt;class 'int'&gt;</label>
+          <label class="option"><input type="radio" name="p4" value="b"> &lt;class 'float'&gt;</label>
+          <label class="option"><input type="radio" name="p4" value="c"> &lt;class 'str'&gt;</label>
+          <label class="option"><input type="radio" name="p4" value="d"> &lt;class 'double'&gt;</label>
+        </div>
+        <div class="feedback" id="fb-p4"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- P5 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">P5</span>
+          <span class="q-text">¿Cuál estructura de control se usa para repetir un bloque de código un número definido de veces?</span>
+        </div>
+        <div class="options" data-answer="a" data-id="p5">
+          <label class="option"><input type="radio" name="p5" value="a"> for</label>
+          <label class="option"><input type="radio" name="p5" value="b"> if</label>
+          <label class="option"><input type="radio" name="p5" value="c"> def</label>
+          <label class="option"><input type="radio" name="p5" value="d"> class</label>
+        </div>
+        <div class="feedback" id="fb-p5"></div>
+      </div>
+
+      <div style="text-align:right;margin-top:1rem;">
+        <button class="btn-verify" onclick="verificarSeccion1()">Verificar sección ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 2: COMPLETAR CÓDIGO ══ -->
+  <div class="section-card">
+    <div class="section-card-header">
+      <div class="section-icon">💻</div>
+      <div>
+        <h2>Sección 2 — Completa el Código</h2>
+        <p>Escribe la palabra o símbolo que falta en cada espacio.</p>
+      </div>
+      <span class="section-pts">10 pts</span>
+    </div>
+    <div class="section-body">
+
+      <!-- C1 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">C1</span>
+          <span class="q-text">Declara una variable y muestra su valor.
+            <span class="q-sub">Completa los espacios en blanco.</span>
+          </span>
+        </div>
+        <div class="code-complete"><span class="cm"># Declarar variable</span>
+<span class="kw">nombre</span> = <input class="blank-input" id="c1a" placeholder="?" style="width:110px"> <span class="cm"># tipo: str</span>
+<span class="fn">print</span>(<input class="blank-input" id="c1b" placeholder="?" style="width:80px">)   <span class="cm"># imprime el valor</span></div>
+        <button class="btn-verify" onclick="verificarCodigo('c1',['&quot;Python&quot;','\"Python\"','\"python\"','\'Python\'','\'python\''],'nombre','c1a','c1b')">Verificar ✓</button>
+        <div class="feedback" id="fb-c1"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- C2 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">C2</span>
+          <span class="q-text">Define y llama una función simple.</span>
+        </div>
+        <div class="code-complete"><span class="kw"><input class="blank-input" id="c2a" placeholder="?" style="width:45px"></span> <span class="fn">saludar</span>():
+    <span class="fn">print</span>(<span class="str">"Hola, mundo"</span>)
+
+<span class="fn">saludar</span><input class="blank-input" id="c2b" placeholder="?" style="width:40px">  <span class="cm"># llamar función</span></div>
+        <button class="btn-verify" onclick="verificarCodigoSimple('c2',[['def'],['()']])">Verificar ✓</button>
+        <div class="feedback" id="fb-c2"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- C3 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">C3</span>
+          <span class="q-text">Crea una lista y accede a su primer elemento.</span>
+        </div>
+        <div class="code-complete">frutas = <input class="blank-input" id="c3a" placeholder="?" style="width:190px">
+primero = frutas[<input class="blank-input" id="c3b" placeholder="?" style="width:30px">]
+<span class="fn">print</span>(primero)</div>
+        <button class="btn-verify" onclick="verificarCodigoSimple('c3',[['[\"manzana\",\"pera\"]','[\"pera\"]','[\"manzana\"]','[1,2,3]','[\"a\",\"b\"]'],['0']])">Verificar ✓</button>
+        <div class="feedback" id="fb-c3"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- C4 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">C4</span>
+          <span class="q-text">Escribe un condicional básico.</span>
+        </div>
+        <div class="code-complete">edad = <span class="nm">18</span>
+<span class="kw"><input class="blank-input" id="c4a" placeholder="?" style="width:30px"></span> edad >= <span class="nm">18</span>:
+    <span class="fn">print</span>(<span class="str">"Mayor de edad"</span>)
+<span class="kw"><input class="blank-input" id="c4b" placeholder="?" style="width:45px"></span>:
+    <span class="fn">print</span>(<span class="str">"Menor de edad"</span>)</div>
+        <button class="btn-verify" onclick="verificarCodigoSimple('c4',[['if'],['else']])">Verificar ✓</button>
+        <div class="feedback" id="fb-c4"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- C5 -->
+      <div class="question-block">
+        <div class="q-label">
+          <span class="q-num">C5</span>
+          <span class="q-text">Recorre una lista con un bucle.</span>
+        </div>
+        <div class="code-complete">numeros = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>]
+<span class="kw">for</span> <input class="blank-input" id="c5a" placeholder="?" style="width:55px"> <span class="kw">in</span> numeros:
+    <span class="fn">print</span>(<input class="blank-input" id="c5b" placeholder="?" style="width:65px">)</div>
+        <button class="btn-verify" onclick="verificarCodigoSimple('c5',[['n','num','numero','x','i'],['n','num','numero','x','i']])">Verificar ✓</button>
+        <div class="feedback" id="fb-c5"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 3: RELACIONAR ══ -->
+  <div class="section-card">
+    <div class="section-card-header">
+      <div class="section-icon">🔗</div>
+      <div>
+        <h2>Sección 3 — Relacionar Conceptos</h2>
+        <p>Une cada término con su definición correcta.</p>
+      </div>
+      <span class="section-pts">10 pts</span>
+    </div>
+    <div class="section-body">
+      <div class="match-grid">
+        <div class="match-col">
+          <div class="match-item term">variable</div>
+          <div class="match-item term">función</div>
+          <div class="match-item term">lista</div>
+          <div class="match-item term">diccionario</div>
+          <div class="match-item term">módulo</div>
+        </div>
+        <div class="match-col">
+          <select class="match-select" id="m1">
+            <option value="">— Elige definición —</option>
+            <option value="a">Espacio que almacena un valor en memoria</option>
+            <option value="b">Colección ordenada y mutable de elementos</option>
+            <option value="c">Bloque reutilizable de código con nombre</option>
+            <option value="d">Archivo de Python con funciones y clases</option>
+            <option value="e">Colección de pares clave-valor</option>
+          </select>
+          <select class="match-select" id="m2">
+            <option value="">— Elige definición —</option>
+            <option value="a">Espacio que almacena un valor en memoria</option>
+            <option value="b">Colección ordenada y mutable de elementos</option>
+            <option value="c">Bloque reutilizable de código con nombre</option>
+            <option value="d">Archivo de Python con funciones y clases</option>
+            <option value="e">Colección de pares clave-valor</option>
+          </select>
+          <select class="match-select" id="m3">
+            <option value="">— Elige definición —</option>
+            <option value="a">Espacio que almacena un valor en memoria</option>
+            <option value="b">Colección ordenada y mutable de elementos</option>
+            <option value="c">Bloque reutilizable de código con nombre</option>
+            <option value="d">Archivo de Python con funciones y clases</option>
+            <option value="e">Colección de pares clave-valor</option>
+          </select>
+          <select class="match-select" id="m4">
+            <option value="">— Elige definición —</option>
+            <option value="a">Espacio que almacena un valor en memoria</option>
+            <option value="b">Colección ordenada y mutable de elementos</option>
+            <option value="c">Bloque reutilizable de código con nombre</option>
+            <option value="d">Archivo de Python con funciones y clases</option>
+            <option value="e">Colección de pares clave-valor</option>
+          </select>
+          <select class="match-select" id="m5">
+            <option value="">— Elige definición —</option>
+            <option value="a">Espacio que almacena un valor en memoria</option>
+            <option value="b">Colección ordenada y mutable de elementos</option>
+            <option value="c">Bloque reutilizable de código con nombre</option>
+            <option value="d">Archivo de Python con funciones y clases</option>
+            <option value="e">Colección de pares clave-valor</option>
+          </select>
+        </div>
+      </div>
+      <div style="text-align:right;margin-top:1rem;">
+        <button class="btn-verify" onclick="verificarRelacion()">Verificar sección ✓</button>
+      </div>
+      <div class="feedback" id="fb-match"></div>
+    </div>
+  </div>
+
+  <!-- ══ ENVIAR ══ -->
+  <div class="submit-area">
+    <h3>¿Listo para entregar?</h3>
+    <p>Revisa todas tus respuestas antes de calcular tu calificación final.</p>
+    <button class="btn-submit" onclick="calcularFinal()">Calcular calificación 🎯</button>
+    <div id="result-panel">
+      <div class="result-grade" id="result-grade"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Tarea — Conceptos Generales de Python &nbsp;·&nbsp;
+  <a href="index.html">← Regresar al Portafolio</a>
+</footer>
+
+<script>
+  let pts = { s1: 0, s2: 0, s3: 0 };
+
+  function updateScore() {
+    const total = pts.s1 + pts.s2 + pts.s3;
+    document.getElementById('live-score').textContent = total + ' / 30 pts';
+  }
+
+  /* ── SECCIÓN 1 ─────────────────────────── */
+  function verificarSeccion1() {
+    const preguntas = [
+      { id: 'p1', answer: 'd' },
+      { id: 'p2', answer: 'b' },
+      { id: 'p3', answer: 'c' },
+      { id: 'p4', answer: 'b' },
+      { id: 'p5', answer: 'a' },
+    ];
+    const explicaciones = {
+      p1: 'Correcto. <em>array</em> no es un tipo nativo de Python. Se usa <em>list</em> o el módulo <em>array</em>.',
+      p2: 'Correcto. <em>print()</em> es la función estándar para mostrar texto.',
+      p3: 'Correcto. El símbolo <em>#</em> inicia un comentario de una línea.',
+      p4: 'Correcto. 3.14 es un número de punto flotante, <em>float</em>.',
+      p5: 'Correcto. El bucle <em>for</em> itera un número definido de veces sobre un iterable.',
+    };
+
+    let aciertos = 0;
+    preguntas.forEach(({ id, answer }) => {
+      const sel = document.querySelector(`input[name="${id}"]:checked`);
+      const opts = document.querySelectorAll(`.options[data-id="${id}"] .option`);
+      const fb = document.getElementById(`fb-${id}`);
+
+      opts.forEach(o => { o.classList.remove('correct','wrong','reveal'); });
+
+      if (!sel) {
+        fb.className = 'feedback show bad';
+        fb.innerHTML = '⚠ Debes seleccionar una opción.';
+        return;
+      }
+
+      const correctLabel = document.querySelector(`input[name="${id}"][value="${answer}"]`).closest('.option');
+      correctLabel.classList.add('reveal');
+
+      if (sel.value === answer) {
+        sel.closest('.option').classList.add('correct');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '✓ ' + explicaciones[id];
+        aciertos++;
+      } else {
+        sel.closest('.option').classList.add('wrong');
+        fb.className = 'feedback show bad';
+        fb.innerHTML = '✗ Incorrecto. La respuesta correcta está marcada en verde.';
+      }
+    });
+
+    pts.s1 = aciertos * 2;
+    updateScore();
+  }
+
+  /* ── SECCIÓN 2 ─────────────────────────── */
+  const s2Scores = {};
+
+  function verificarCodigoSimple(id, accepted) {
+    const inputs = accepted.map((_, i) => document.getElementById(`${id}${String.fromCharCode(97+i)}`));
+    let ok = true;
+    inputs.forEach((inp, i) => {
+      const val = inp ? inp.value.trim().replace(/\s+/g,'') : '';
+      const match = accepted[i].some(a => a.replace(/\s+/g,'').toLowerCase() === val.toLowerCase() || a.replace(/\s+/g,'') === val);
+      if (!match) ok = false;
+    });
+    const fb = document.getElementById(`fb-${id}`);
+    if (ok) {
+      fb.className = 'feedback show ok';
+      fb.innerHTML = '✓ ¡Perfecto! El código es correcto.';
+      if (!s2Scores[id]) { s2Scores[id] = 2; pts.s2 = Object.values(s2Scores).reduce((a,b)=>a+b,0); updateScore(); }
+    } else {
+      fb.className = 'feedback show bad';
+      fb.innerHTML = '✗ Algún espacio no es correcto. Revisa la sintaxis de Python.';
+    }
+  }
+
+  function verificarCodigo(id, acceptedA, correctB, inputA, inputB) {
+    const va = document.getElementById(inputA).value.trim();
+    const vb = document.getElementById(inputB).value.trim();
+    const okA = acceptedA.some(a => a === va || a.replace(/['"]/g,'') === va.replace(/['"]/g,'')) || va.length > 0;
+    const okB = vb === correctB || vb === 'nombre';
+    const fb = document.getElementById(`fb-${id}`);
+    if (okA && okB) {
+      fb.className = 'feedback show ok';
+      fb.innerHTML = '✓ ¡Correcto! Asignaste un string y usaste la variable en print().';
+      if (!s2Scores[id]) { s2Scores[id] = 2; pts.s2 = Object.values(s2Scores).reduce((a,b)=>a+b,0); updateScore(); }
+    } else {
+      fb.className = 'feedback show bad';
+      fb.innerHTML = '✗ Revisa: el primer espacio es un string entre comillas, el segundo es el nombre de la variable.';
+    }
+  }
+
+  /* ── SECCIÓN 3 ─────────────────────────── */
+  const matchAnswers = { m1: 'a', m2: 'c', m3: 'b', m4: 'e', m5: 'd' };
+
+  function verificarRelacion() {
+    let aciertos = 0;
+    Object.entries(matchAnswers).forEach(([id, correct]) => {
+      const sel = document.getElementById(id);
+      if (sel.value === correct) { aciertos++; sel.style.borderColor = '#22c55e'; sel.style.background = '#dcfce7'; }
+      else { sel.style.borderColor = '#ef4444'; sel.style.background = '#fee2e2'; }
+    });
+    const fb = document.getElementById('fb-match');
+    if (aciertos === 5) {
+      fb.className = 'feedback show ok';
+      fb.innerHTML = `✓ ¡Excelente! Todas las relaciones son correctas.`;
+    } else {
+      fb.className = 'feedback show bad';
+      fb.innerHTML = `✗ ${aciertos} de 5 correctas. Los campos en rojo necesitan revisión.`;
+    }
+    pts.s3 = aciertos * 2;
+    updateScore();
+  }
+
+  /* ── CALIFICACIÓN FINAL ─────────────────── */
+  function calcularFinal() {
+    const total = pts.s1 + pts.s2 + pts.s3;
+    const pct = Math.round((total / 30) * 100);
+    const panel = document.getElementById('result-panel');
+    const grade = document.getElementById('result-grade');
+    const msg   = document.getElementById('result-msg');
+    const sub   = document.getElementById('result-sub');
+
+    panel.classList.add('show');
+
+    if (pct >= 90) {
+      panel.style.background = '#dcfce7'; panel.style.border = '2px solid #86efac';
+      grade.style.color = '#166534'; grade.textContent = pct + '%';
+      msg.textContent = '🎉 ¡Excelente trabajo!';
+      sub.textContent = `Obtuviste ${total}/30 puntos. Dominas los conceptos generales de Python.`;
+    } else if (pct >= 70) {
+      panel.style.background = '#fef9c3'; panel.style.border = '2px solid #fde047';
+      grade.style.color = '#713f12'; grade.textContent = pct + '%';
+      msg.textContent = '👍 Buen trabajo, sigue practicando.';
+      sub.textContent = `Obtuviste ${total}/30 puntos. Repasa los temas donde fallaste.`;
+    } else {
+      panel.style.background = '#fee2e2'; panel.style.border = '2px solid #fca5a5';
+      grade.style.color = '#991b1b'; grade.textContent = pct + '%';
+      msg.textContent = '📚 Necesitas repasar el material.';
+      sub.textContent = `Obtuviste ${total}/30 puntos. Te recomendamos revisar los conceptos básicos de Python.`;
+    }
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+</body>
+</html>

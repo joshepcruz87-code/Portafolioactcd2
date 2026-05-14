@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de CSS3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0c10;
+      --surface: #13141a;
+      --surface2: #1c1e27;
+      --accent: #7c6af7;
+      --accent2: #4ecdc4;
+      --accent3: #f7b731;
+      --text: #e8e6f0;
+      --muted: #7a78a0;
+      --border: rgba(124,106,247,0.2);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+    .logo span { color: var(--text); }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.5rem 1.2rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-back:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .btn-back svg { width: 16px; height: 16px; }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      border: 1px solid rgba(78,205,196,0.3);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    /* PROGRESS BAR */
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4rem;
+    }
+    .progress-bar span {
+      height: 4px;
+      border-radius: 4px;
+      flex: 1;
+      background: var(--surface2);
+    }
+    .progress-bar span.done { background: var(--accent); }
+    .progress-bar span.active { background: var(--accent2); }
+
+    /* MAIN LAYOUT */
+    .layout {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* SECTION CARD */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .section-card:hover { border-color: rgba(124,106,247,0.45); }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(124,106,247,0.1);
+      border: 1px solid rgba(124,106,247,0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+    .section-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+    }
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section-body { padding: 1.5rem 1.75rem; }
+
+    /* CONCEPT LIST */
+    .concepts {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+    .concepts li {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* CODE BLOCK */
+    .code-block {
+      background: #0d0e14;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .code-header span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+    .copy-btn {
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .copy-btn:hover { color: var(--accent2); background: rgba(78,205,196,0.08); }
+
+    pre {
+      padding: 1.25rem 1.25rem;
+      overflow-x: auto;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #abb2bf;
+    }
+    .kw { color: #c678dd; }
+    .prop { color: #7c6af7; }
+    .val { color: #98c379; }
+    .sel { color: #e5c07b; }
+    .num { color: #d19a66; }
+    .cm { color: #5c6370; font-style: italic; }
+    .fn { color: #4ecdc4; }
+
+    /* TIPS */
+    .tip {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 0.75rem 1rem;
+      background: rgba(78,205,196,0.06);
+      border: 1px solid rgba(78,205,196,0.2);
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .tip-icon { font-size: 1rem; flex-shrink: 0; }
+
+    /* DIFFICULTY BADGE */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .badge-easy { background: rgba(147,211,89,0.15); color: #97c459; border: 1px solid rgba(147,211,89,0.3); }
+    .badge-med  { background: rgba(247,183,49,0.12); color: #f7b731; border: 1px solid rgba(247,183,49,0.3); }
+    .badge-hard { background: rgba(226,75,74,0.12); color: #e24b4a; border: 1px solid rgba(226,75,74,0.3); }
+
+    /* RESOURCE LINKS */
+    .resources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--accent2);
+      background: rgba(78,205,196,0.07);
+      border: 1px solid rgba(78,205,196,0.2);
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .resource-link:hover { background: rgba(78,205,196,0.14); border-color: rgba(78,205,196,0.45); }
+
+    /* ROADMAP */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .roadmap-step {
+      background: var(--surface2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .roadmap-step .step-icon { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+    .roadmap-step h3 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .roadmap-step p { font-size: 0.78rem; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CSS<span>3</span> Guide</div>
+  <a class="btn-back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M5 12l7-7M5 12l7 7"/>
+    </svg>
+    Regresar al Portafolio
+  </a>
+</header>
+
+<section class="hero">
+  <span class="hero-tag">Guía de Aprendizaje</span>
+  <h1>Domina <em>CSS3</em> desde cero</h1>
+  <p>Una ruta estructurada para aprender hojas de estilo en cascada: desde selectores básicos hasta animaciones y diseños modernos.</p>
+  <div class="progress-bar">
+    <span class="done"></span><span class="done"></span><span class="done"></span>
+    <span class="active"></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<main class="layout">
+
+  <!-- 01 FUNDAMENTOS -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div>
+        <h2>Fundamentos de CSS <span class="badge badge-easy">Básico</span></h2>
+        <p>La base que necesitas antes de avanzar. Aprende cómo se vincula CSS con HTML.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>Selectores</li><li>Propiedades y valores</li><li>Cascada</li>
+        <li>Herencia</li><li>Especificidad</li><li>Box model</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>estilo.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* 3 formas de agregar CSS a HTML */</span>
+
+<span class="cm">/* 1. Externo — recomendado */</span>
+<span class="sel">&lt;link</span> <span class="prop">rel</span>=<span class="val">"stylesheet"</span> <span class="prop">href</span>=<span class="val">"estilo.css"</span><span class="sel">&gt;</span>
+
+<span class="cm">/* 2. Interno */</span>
+<span class="sel">&lt;style&gt;</span>
+  <span class="sel">h1</span> { <span class="prop">color</span>: <span class="val">royalblue</span>; }
+<span class="sel">&lt;/style&gt;</span>
+
+<span class="cm">/* 3. En línea */</span>
+<span class="sel">&lt;p</span> <span class="prop">style</span>=<span class="val">"color: red;"</span><span class="sel">&gt;</span>Hola<span class="sel">&lt;/p&gt;</span>
+
+<span class="cm">/* Selectores comunes */</span>
+<span class="sel">*</span>          { <span class="prop">box-sizing</span>: <span class="val">border-box</span>; }
+<span class="sel">h1</span>         { <span class="prop">color</span>: <span class="val">#333</span>; }
+<span class="sel">.clase</span>     { <span class="prop">font-size</span>: <span class="val">1rem</span>; }
+<span class="sel">#id</span>        { <span class="prop">margin</span>: <span class="num">0</span>; }
+<span class="sel">a:hover</span>    { <span class="prop">color</span>: <span class="val">blue</span>; }</pre>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        Evita el CSS en línea para proyectos reales. Úsalo solo para pruebas rápidas o estilos dinámicos con JavaScript.
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 COLORES Y TIPOGRAFÍA -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div>
+        <h2>Colores y Tipografía <span class="badge badge-easy">Básico</span></h2>
+        <p>Dale vida visual a tus páginas con colores modernos y fuentes web.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>HEX / RGB / HSL</li><li>Variables CSS</li><li>Google Fonts</li>
+        <li>font-family</li><li>font-size</li><li>line-height</li><li>text-shadow</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>colores.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* Variables CSS — reutilizables en todo el archivo */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--color-primario</span>: <span class="fn">hsl</span>(<span class="num">250</span>, <span class="num">80%</span>, <span class="num">60%</span>);
+  <span class="prop">--color-texto</span>:    <span class="val">#1a1a2e</span>;
+  <span class="prop">--fuente-base</span>:    <span class="val">'DM Sans'</span>, <span class="val">sans-serif</span>;
+}
+
+<span class="sel">body</span> {
+  <span class="prop">font-family</span>:  <span class="val">var(--fuente-base)</span>;
+  <span class="prop">font-size</span>:    <span class="num">1rem</span>;        <span class="cm">/* 16px */</span>
+  <span class="prop">line-height</span>:  <span class="num">1.6</span>;
+  <span class="prop">color</span>:        <span class="val">var(--color-texto)</span>;
+}
+
+<span class="sel">h1</span> {
+  <span class="prop">font-size</span>:   <span class="fn">clamp</span>(<span class="num">1.8rem</span>, <span class="num">4vw</span>, <span class="num">3rem</span>); <span class="cm">/* tamaño fluido */</span>
+  <span class="prop">color</span>:       <span class="val">var(--color-primario)</span>;
+  <span class="prop">text-shadow</span>: <span class="num">0 2px 20px</span> <span class="fn">hsl</span>(<span class="num">250</span>,<span class="num">80%</span>,<span class="num">60%</span>,<span class="num">0.3</span>);
+}</pre>
+      </div>
+      <div class="resources">
+        <a class="resource-link" href="https://fonts.google.com" target="_blank">↗ Google Fonts</a>
+        <a class="resource-link" href="https://coolors.co" target="_blank">↗ Coolors — paletas</a>
+        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Web/CSS/color" target="_blank">↗ MDN: color</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 FLEXBOX -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div>
+        <h2>Flexbox <span class="badge badge-med">Intermedio</span></h2>
+        <p>El sistema de layout unidimensional más usado. Alinea elementos en fila o columna.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>display: flex</li><li>flex-direction</li><li>justify-content</li>
+        <li>align-items</li><li>flex-wrap</li><li>gap</li><li>flex-grow / shrink</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>flexbox.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* Contenedor flex */</span>
+<span class="sel">.contenedor</span> {
+  <span class="prop">display</span>:         <span class="val">flex</span>;
+  <span class="prop">flex-direction</span>:  <span class="val">row</span>;         <span class="cm">/* row | column */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="cm">/* eje principal */</span>
+  <span class="prop">align-items</span>:     <span class="val">center</span>;       <span class="cm">/* eje cruzado */</span>
+  <span class="prop">flex-wrap</span>:       <span class="val">wrap</span>;
+  <span class="prop">gap</span>:             <span class="num">1rem</span>;
+}
+
+<span class="cm">/* Hijo flex */</span>
+<span class="sel">.item</span> {
+  <span class="prop">flex</span>: <span class="num">1 1 200px</span>; <span class="cm">/* grow shrink basis */</span>
+}
+
+<span class="cm">/* Truco clásico: centrar en pantalla */</span>
+<span class="sel">.centrado</span> {
+  <span class="prop">display</span>:         <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;
+  <span class="prop">align-items</span>:     <span class="val">center</span>;
+  <span class="prop">min-height</span>:      <span class="num">100vh</span>;
+}</pre>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🎮</span>
+        Practica jugando: <strong>Flexbox Froggy</strong> en <em>flexboxfroggy.com</em> — 24 niveles para dominar Flexbox de forma divertida.
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 CSS GRID -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div>
+        <h2>CSS Grid <span class="badge badge-med">Intermedio</span></h2>
+        <p>El sistema bidimensional. Perfecto para layouts complejos de filas y columnas.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>display: grid</li><li>grid-template-columns</li><li>grid-template-rows</li>
+        <li>fr unit</li><li>grid-area</li><li>auto-fit / auto-fill</li><li>minmax()</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>grid.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* Grid básico */</span>
+<span class="sel">.galeria</span> {
+  <span class="prop">display</span>:               <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="val">auto-fit</span>, <span class="fn">minmax</span>(<span class="num">200px</span>, <span class="num">1fr</span>));
+  <span class="prop">gap</span>:                   <span class="num">1.5rem</span>;
+}
+
+<span class="cm">/* Layout de página completa */</span>
+<span class="sel">.pagina</span> {
+  <span class="prop">display</span>:             <span class="val">grid</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="val">"header  header"</span>
+    <span class="val">"sidebar main  "</span>
+    <span class="val">"footer  footer"</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">250px</span> <span class="num">1fr</span>;
+  <span class="prop">min-height</span>: <span class="num">100vh</span>;
+}
+
+<span class="sel">.header</span>  { <span class="prop">grid-area</span>: <span class="val">header</span>;  }
+<span class="sel">.sidebar</span> { <span class="prop">grid-area</span>: <span class="val">sidebar</span>; }
+<span class="sel">.main</span>    { <span class="prop">grid-area</span>: <span class="val">main</span>;    }
+<span class="sel">.footer</span>  { <span class="prop">grid-area</span>: <span class="val">footer</span>;  }</pre>
+      </div>
+      <div class="resources">
+        <a class="resource-link" href="https://cssgridgarden.com" target="_blank">↗ Grid Garden</a>
+        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout" target="_blank">↗ MDN: Grid</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 ANIMACIONES -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div>
+        <h2>Transiciones y Animaciones <span class="badge badge-med">Intermedio</span></h2>
+        <p>Dale movimiento a tus interfaces sin JavaScript.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>transition</li><li>transform</li><li>@keyframes</li>
+        <li>animation</li><li>animation-delay</li><li>cubic-bezier</li><li>will-change</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>animaciones.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* Transición suave en botón */</span>
+<span class="sel">.btn</span> {
+  <span class="prop">transition</span>: <span class="val">transform</span> <span class="num">0.2s</span> <span class="val">ease</span>, <span class="val">box-shadow</span> <span class="num">0.2s</span> <span class="val">ease</span>;
+}
+<span class="sel">.btn:hover</span> {
+  <span class="prop">transform</span>:  <span class="fn">translateY</span>(<span class="num">-3px</span>);
+  <span class="prop">box-shadow</span>: <span class="num">0 8px 24px</span> <span class="fn">rgba</span>(<span class="num">0,0,0,0.2</span>);
+}
+
+<span class="cm">/* Animación con @keyframes */</span>
+<span class="kw">@keyframes</span> <span class="sel">aparecer</span> {
+  <span class="kw">from</span> { <span class="prop">opacity</span>: <span class="num">0</span>; <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">20px</span>); }
+  <span class="kw">to</span>   { <span class="prop">opacity</span>: <span class="num">1</span>; <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">0</span>); }
+}
+
+<span class="sel">.card</span> {
+  <span class="prop">animation</span>: <span class="val">aparecer</span> <span class="num">0.6s</span> <span class="fn">cubic-bezier</span>(<span class="num">0.16,1,0.3,1</span>) <span class="val">both</span>;
+}
+
+<span class="cm">/* Stagger (retraso escalonado) */</span>
+<span class="sel">.card:nth-child(1)</span> { <span class="prop">animation-delay</span>: <span class="num">0s</span>; }
+<span class="sel">.card:nth-child(2)</span> { <span class="prop">animation-delay</span>: <span class="num">0.1s</span>; }
+<span class="sel">.card:nth-child(3)</span> { <span class="prop">animation-delay</span>: <span class="num">0.2s</span>; }</pre>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">⚡</span>
+        Para animaciones fluidas, usa solo <code>transform</code> y <code>opacity</code>. Animar <code>width</code> o <code>top</code> causa <em>reflow</em> y puede bajar el rendimiento.
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 RESPONSIVE -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div>
+        <h2>Diseño Responsive <span class="badge badge-med">Intermedio</span></h2>
+        <p>Que tu sitio se vea perfecto en cualquier dispositivo.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>Media queries</li><li>viewport meta</li><li>Mobile-first</li>
+        <li>unidades relativas</li><li>clamp()</li><li>min() / max()</li><li>aspect-ratio</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>responsive.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* Siempre incluir en el &lt;head&gt; */</span>
+<span class="sel">&lt;meta</span> <span class="prop">name</span>=<span class="val">"viewport"</span> <span class="prop">content</span>=<span class="val">"width=device-width, initial-scale=1"</span><span class="sel">&gt;</span>
+
+<span class="cm">/* Enfoque Mobile-First: primero el móvil */</span>
+<span class="sel">.grid</span> {
+  <span class="prop">display</span>:               <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">1fr</span>;       <span class="cm">/* 1 columna en móvil */</span>
+  <span class="prop">gap</span>:                   <span class="num">1rem</span>;
+}
+
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">640px</span>) {
+  <span class="sel">.grid</span> { <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">2</span>, <span class="num">1fr</span>); }
+}
+
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">1024px</span>) {
+  <span class="sel">.grid</span> { <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">3</span>, <span class="num">1fr</span>); }
+}
+
+<span class="cm">/* Tipografía fluida — sin media queries */</span>
+<span class="sel">h1</span> { <span class="prop">font-size</span>: <span class="fn">clamp</span>(<span class="num">1.5rem</span>, <span class="num">4vw</span>, <span class="num">3rem</span>); }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 AVANZADO -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div>
+        <h2>CSS Avanzado <span class="badge badge-hard">Avanzado</span></h2>
+        <p>Técnicas modernas para llevar tu CSS al siguiente nivel.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="concepts">
+        <li>Custom Properties</li><li>:has() selector</li><li>container queries</li>
+        <li>scroll-driven animations</li><li>blend modes</li><li>clip-path</li>
+        <li>CSS nesting</li><li>@layer</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-header">
+          <span>avanzado.css</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><span class="cm">/* Container Queries — el futuro del responsive */</span>
+<span class="sel">.contenedor</span> { <span class="prop">container-type</span>: <span class="val">inline-size</span>; }
+
+<span class="kw">@container</span> (<span class="prop">min-width</span>: <span class="num">400px</span>) {
+  <span class="sel">.tarjeta</span> { <span class="prop">flex-direction</span>: <span class="val">row</span>; }
+}
+
+<span class="cm">/* :has() — selector padre */</span>
+<span class="sel">form:has(input:invalid)</span> {
+  <span class="prop">border</span>: <span class="num">2px</span> <span class="val">solid red</span>;
+}
+
+<span class="cm">/* Clip-path para formas creativas */</span>
+<span class="sel">.hero</span> {
+  <span class="prop">clip-path</span>: <span class="fn">polygon</span>(<span class="num">0 0</span>, <span class="num">100% 0</span>, <span class="num">100% 85%</span>, <span class="num">0 100%</span>);
+}
+
+<span class="cm">/* Cascade Layers — mejor especificidad */</span>
+<span class="kw">@layer</span> <span class="sel">base, components, utilities</span>;
+<span class="kw">@layer</span> <span class="sel">utilities</span> { <span class="sel">.mt-4</span> { <span class="prop">margin-top</span>: <span class="num">1rem</span>; } }</pre>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🚀</span>
+        Consulta <strong>Can I Use</strong> (caniuse.com) antes de usar propiedades avanzadas para verificar compatibilidad entre navegadores.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">🗺</span>
+      <div>
+        <h2>Ruta de Aprendizaje</h2>
+        <p>Sigue este orden para aprender CSS3 de forma progresiva y efectiva.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="roadmap">
+        <div class="roadmap-step">
+          <span class="step-icon">🏗️</span>
+          <h3>Semana 1–2</h3>
+          <p>Fundamentos, colores, tipografía y box model</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-icon">📐</span>
+          <h3>Semana 3–4</h3>
+          <p>Flexbox, Grid y diseño de layouts</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-icon">📱</span>
+          <h3>Semana 5</h3>
+          <p>Responsive design y media queries</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-icon">✨</span>
+          <h3>Semana 6</h3>
+          <p>Animaciones, transiciones y efectos</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-icon">🔬</span>
+          <h3>Semana 7+</h3>
+          <p>CSS avanzado, proyectos reales y práctica</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Hecho con CSS3 · <a href="index.html" style="color: var(--accent); text-decoration: none;">← Regresar al Portafolio</a>
+</footer>
+
+<script>
+  function copiarCodigo(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    });
+  }
+</script>
+</body>
+</html>

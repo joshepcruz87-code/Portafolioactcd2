@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía para Aprender HTML5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1209;
+      --paper: #f5f0e8;
+      --sepia: #c8a96e;
+      --rust: #b84a1a;
+      --dim: #6b5f4e;
+      --line: #d4c9b0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Botón de regreso */
+    .back-btn {
+      position: fixed;
+      top: 1.5rem;
+      left: 1.5rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--ink);
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .back-btn:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: #fff;
+    }
+    .back-btn svg { width: 14px; height: 14px; }
+
+    /* Cabecera */
+    header {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem 2rem;
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--dim);
+      margin-top: 0.75rem;
+    }
+
+    .meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-deco {
+      position: absolute;
+      right: 2rem;
+      top: 4.5rem;
+      width: 90px;
+      height: 90px;
+      border: 2px solid var(--sepia);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+    }
+    .header-deco span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--sepia);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Cuerpo */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* Cita */
+    .quote-block {
+      border-left: 4px solid var(--sepia);
+      margin: 3rem 0;
+      padding: 1.5rem 2rem;
+      background: rgba(200, 169, 110, 0.08);
+    }
+    .quote-block blockquote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-style: normal;
+    }
+
+    /* Secciones */
+    section { margin-top: 3rem; }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    h2 .num {
+      font-size: 0.75rem;
+      color: var(--rust);
+      letter-spacing: 0.15em;
+      font-family: 'Source Serif 4', serif;
+      font-style: normal;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    /* Bloque de código */
+    .code-block {
+      background: #1e1b16;
+      color: #e8dcc8;
+      border-radius: 0;
+      padding: 1.4rem 1.6rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border-left: 3px solid var(--rust);
+      position: relative;
+    }
+    .code-block .label {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.8rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sepia);
+      font-family: 'Source Serif 4', serif;
+    }
+    .code-block .tag   { color: #e07b54; }
+    .code-block .attr  { color: #c8a96e; }
+    .code-block .val   { color: #8fbc8f; }
+    .code-block .com   { color: #6b7a5e; font-style: italic; }
+    .code-block .txt   { color: #d4c9b0; }
+
+    /* Cards de etiquetas */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+    }
+    .card {
+      border: 1px solid var(--line);
+      padding: 1.2rem 1.3rem;
+      background: rgba(255,255,255,0.45);
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--sepia); }
+    .card h4 {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95rem;
+      color: var(--rust);
+      margin-bottom: 0.35rem;
+    }
+    .card p {
+      font-size: 0.86rem;
+      color: var(--dim);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Pasos numerados */
+    .steps { margin-top: 1.25rem; }
+    .step {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.2rem;
+    }
+    .step-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+    .step-body p {
+      font-size: 0.9rem;
+      color: var(--dim);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Niveles */
+    .level-group { margin-bottom: 2.5rem; }
+    .level-group h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .level-group h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* Recursos */
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+    }
+    .resource-card {
+      border: 1px solid var(--line);
+      padding: 1.1rem 1.3rem;
+      background: rgba(255,255,255,0.45);
+      transition: border-color 0.2s;
+    }
+    .resource-card:hover { border-color: var(--sepia); }
+    .resource-card .tag-tipo {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .resource-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .resource-card p {
+      font-size: 0.84rem;
+      color: var(--dim);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Tabla */
+    .table-wrap { overflow-x: auto; margin-top: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead tr { background: var(--ink); color: var(--paper); }
+    thead th {
+      padding: 0.7rem 1rem;
+      text-align: left;
+      font-family: 'Source Serif 4', serif;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    tbody tr { border-bottom: 1px solid var(--line); transition: background 0.15s; }
+    tbody tr:hover { background: rgba(200,169,110,0.1); }
+    tbody td { padding: 0.65rem 1rem; color: var(--dim); vertical-align: top; }
+    tbody td:first-child {
+      color: var(--rust);
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .header-deco { display: none; }
+      h1 { font-size: 2rem; }
+      .meta { flex-direction: column; gap: 0.4rem; }
+      footer { flex-direction: column; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    header                 { animation: fadeUp 0.6s ease 0.05s both; }
+    .quote-block           { animation: fadeUp 0.6s ease 0.15s both; }
+    section:nth-of-type(1) { animation: fadeUp 0.6s ease 0.2s  both; }
+    section:nth-of-type(2) { animation: fadeUp 0.6s ease 0.3s  both; }
+    section:nth-of-type(3) { animation: fadeUp 0.6s ease 0.4s  both; }
+    section:nth-of-type(4) { animation: fadeUp 0.6s ease 0.5s  both; }
+    section:nth-of-type(5) { animation: fadeUp 0.6s ease 0.55s both; }
+    section:nth-of-type(6) { animation: fadeUp 0.6s ease 0.6s  both; }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13L5 8l5-5"/>
+    </svg>
+    Portafolio
+  </a>
+
+  <header>
+    <p class="eyebrow">Guía de Aprendizaje</p>
+    <h1>HTML5</h1>
+    <p class="subtitle">El lenguaje que estructura toda la Web moderna</p>
+    <div class="meta">
+      <span>Nivel: Principiante</span>
+      <span>Desarrollo Web</span>
+      <span>Fundamentos</span>
+    </div>
+    <div class="header-deco"><span>HTML5</span></div>
+  </header>
+
+  <main>
+
+    <div class="quote-block">
+      <blockquote>
+        "HTML es el esqueleto de la Web. Sin él, no hay páginas, no hay aplicaciones, no hay Internet tal como la conocemos."
+      </blockquote>
+      <cite>— W3C, World Wide Web Consortium</cite>
+    </div>
+
+    <section>
+      <h2><span class="num">01</span> ¿Qué es HTML5?</h2>
+      <p>
+        <strong>HTML5</strong> (HyperText Markup Language, versión 5) es el lenguaje estándar para crear
+        la estructura y el contenido de las páginas web. No es un lenguaje de programación —no ejecuta
+        lógica—, sino un <em>lenguaje de marcado</em> que le dice al navegador qué es cada parte de una página:
+        un título, un párrafo, una imagen, un botón, un formulario.
+      </p>
+      <p>
+        Fue desarrollado por el <strong>W3C</strong> y el <strong>WHATWG</strong> y se convirtió en estándar
+        oficial en 2014. HTML5 trajo consigo etiquetas semánticas, soporte nativo para audio y video,
+        formularios mejorados, y la base para las aplicaciones web modernas que usamos a diario.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span> Estructura Básica de un Documento</h2>
+      <p>
+        Todo archivo HTML comienza con una estructura base. Esta es la plantilla mínima que necesitas para
+        cualquier página web:
+      </p>
+      <div class="code-block">
+        <span class="label">HTML</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="txt">Mi primera página</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+
+  <span class="tag">&lt;body&gt;</span>
+    <span class="com">&lt;!-- Aquí va el contenido visible --&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="txt">¡Hola, mundo!</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="txt">Mi primera página web.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+
+<span class="tag">&lt;/html&gt;</span>
+      </div>
+      <p>
+        Cada documento tiene dos grandes secciones: el <code style="font-family:monospace;color:var(--rust)">&lt;head&gt;</code> con la
+        configuración invisible (título, metadatos, estilos) y el <code style="font-family:monospace;color:var(--rust)">&lt;body&gt;</code>
+        con todo lo que el usuario verá en pantalla.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span> Etiquetas Fundamentales</h2>
+      <p>
+        HTML se construye con <strong>etiquetas</strong>. La mayoría se abren y se cierran:
+        <code style="font-family:monospace;color:var(--rust)">&lt;etiqueta&gt;</code> contenido <code style="font-family:monospace;color:var(--rust)">&lt;/etiqueta&gt;</code>.
+        Estas son las más importantes que debes aprender primero:
+      </p>
+
+      <div class="level-group">
+        <h3>Texto y Títulos</h3>
+        <div class="cards">
+          <div class="card"><h4>&lt;h1&gt; … &lt;h6&gt;</h4><p>Títulos de distintos niveles. El h1 es el más importante (uno por página), el h6 el menor.</p></div>
+          <div class="card"><h4>&lt;p&gt;</h4><p>Párrafo de texto. El bloque más usado para contenido escrito.</p></div>
+          <div class="card"><h4>&lt;strong&gt; / &lt;em&gt;</h4><p>Texto en negrita o cursiva con significado semántico (énfasis real, no solo visual).</p></div>
+          <div class="card"><h4>&lt;br&gt; / &lt;hr&gt;</h4><p>Salto de línea y línea horizontal divisora. Son etiquetas sin cierre.</p></div>
+        </div>
+      </div>
+
+      <div class="level-group">
+        <h3>Listas y Vínculos</h3>
+        <div class="cards">
+          <div class="card"><h4>&lt;a href="…"&gt;</h4><p>Enlace o hipervínculo. El atributo href define la URL de destino.</p></div>
+          <div class="card"><h4>&lt;ul&gt; / &lt;ol&gt;</h4><p>Lista desordenada (con puntos) u ordenada (con números). Los elementos van en &lt;li&gt;.</p></div>
+          <div class="card"><h4>&lt;li&gt;</h4><p>Elemento de lista. Siempre va dentro de &lt;ul&gt; o &lt;ol&gt;.</p></div>
+          <div class="card"><h4>&lt;dl&gt; &lt;dt&gt; &lt;dd&gt;</h4><p>Lista de definiciones: término y su descripción. Útil para glosarios.</p></div>
+        </div>
+      </div>
+
+      <div class="level-group">
+        <h3>Multimedia</h3>
+        <div class="cards">
+          <div class="card"><h4>&lt;img src="…"&gt;</h4><p>Inserta una imagen. Siempre usa el atributo alt con una descripción del contenido.</p></div>
+          <div class="card"><h4>&lt;video&gt;</h4><p>Reproduce video directamente en el navegador sin plugins externos.</p></div>
+          <div class="card"><h4>&lt;audio&gt;</h4><p>Inserta audio con controles nativos del navegador.</p></div>
+          <div class="card"><h4>&lt;figure&gt; / &lt;figcaption&gt;</h4><p>Agrupa una imagen con su descripción de forma semántica.</p></div>
+        </div>
+      </div>
+
+      <div class="level-group">
+        <h3>Estructura Semántica (HTML5)</h3>
+        <div class="cards">
+          <div class="card"><h4>&lt;header&gt;</h4><p>Encabezado de la página o de una sección. Suele contener el logo y navegación.</p></div>
+          <div class="card"><h4>&lt;nav&gt;</h4><p>Bloque de navegación principal del sitio.</p></div>
+          <div class="card"><h4>&lt;main&gt;</h4><p>Contenido principal único de la página. Solo debe haber uno por documento.</p></div>
+          <div class="card"><h4>&lt;section&gt;</h4><p>Sección temática del documento con su propio título.</p></div>
+          <div class="card"><h4>&lt;article&gt;</h4><p>Contenido independiente y reutilizable: una noticia, un post, una tarjeta.</p></div>
+          <div class="card"><h4>&lt;aside&gt;</h4><p>Contenido secundario relacionado: barras laterales, anuncios, datos adicionales.</p></div>
+          <div class="card"><h4>&lt;footer&gt;</h4><p>Pie de página con información de contacto, créditos o enlaces legales.</p></div>
+          <div class="card"><h4>&lt;div&gt; / &lt;span&gt;</h4><p>Contenedores genéricos sin significado semántico. Usar cuando ninguna otra etiqueta aplica.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span> Formularios</h2>
+      <p>
+        Los formularios son esenciales para recopilar datos del usuario. HTML5 introdujo nuevos tipos de
+        campo que facilitan la validación automática:
+      </p>
+      <div class="code-block">
+        <span class="label">HTML</span>
+<span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"/enviar"</span> <span class="attr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"nombre"</span><span class="tag">&gt;</span><span class="txt">Nombre:</span><span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">id</span>=<span class="val">"nombre"</span> <span class="attr">required</span><span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span><span class="txt">Correo:</span><span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">id</span>=<span class="val">"email"</span> <span class="attr">required</span><span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"fecha"</span><span class="tag">&gt;</span><span class="txt">Fecha:</span><span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"date"</span> <span class="attr">id</span>=<span class="val">"fecha"</span><span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;textarea</span> <span class="attr">name</span>=<span class="val">"mensaje"</span> <span class="attr">rows</span>=<span class="val">"4"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span><span class="txt">Enviar</span><span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>type=</th>
+              <th>Para qué sirve</th>
+              <th>Validación automática</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>"text"</td><td>Texto libre de una línea</td><td>No</td></tr>
+            <tr><td>"email"</td><td>Dirección de correo electrónico</td><td>Sí, formato de email</td></tr>
+            <tr><td>"password"</td><td>Contraseña (oculta el texto)</td><td>No</td></tr>
+            <tr><td>"number"</td><td>Valor numérico</td><td>Sí, solo números</td></tr>
+            <tr><td>"date"</td><td>Selector de fecha</td><td>Sí, formato de fecha</td></tr>
+            <tr><td>"url"</td><td>Dirección web</td><td>Sí, formato URL</td></tr>
+            <tr><td>"checkbox"</td><td>Casilla de selección múltiple</td><td>No</td></tr>
+            <tr><td>"radio"</td><td>Opción única de un grupo</td><td>No</td></tr>
+            <tr><td>"file"</td><td>Subir archivos</td><td>No</td></tr>
+            <tr><td>"range"</td><td>Control deslizante numérico</td><td>Sí, dentro de rango</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span> Hoja de Ruta de Aprendizaje</h2>
+      <p>Sigue estos pasos en orden para aprender HTML5 de forma sólida:</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Instala un editor de código</h3>
+            <p>Descarga <strong>Visual Studio Code</strong> (gratis). Instala la extensión <em>Live Server</em> para ver tus cambios en tiempo real en el navegador.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Crea tu primer archivo .html</h3>
+            <p>Crea un archivo llamado <code style="font-family:monospace;color:var(--rust)">index.html</code>, escribe la estructura base y ábrelo con Live Server. Verás tu página en el navegador al instante.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Aprende las etiquetas de texto</h3>
+            <p>Practica con &lt;h1&gt;–&lt;h6&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;br&gt;. Escribe contenido real: tu bio, una noticia, un poema.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Agrega imágenes y enlaces</h3>
+            <p>Conecta páginas entre sí con &lt;a&gt; e inserta imágenes con &lt;img&gt;. Practica rutas relativas y absolutas.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Estructura con etiquetas semánticas</h3>
+            <p>Divide tus páginas en &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt; y &lt;footer&gt;. El código semántico mejora el SEO y la accesibilidad.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Construye un formulario</h3>
+            <p>Crea un formulario de contacto con campos de texto, email y botón de envío. Practica todos los tipos de &lt;input&gt;.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">7</div>
+          <div class="step-body">
+            <h3>Combina con CSS</h3>
+            <p>Una vez dominado HTML, añade estilos con CSS. Primero en línea, luego en un archivo externo. Verás tu página cobrar vida visual.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">8</div>
+          <div class="step-body">
+            <h3>Publica en línea</h3>
+            <p>Sube tu proyecto a <strong>GitHub Pages</strong> o <strong>Netlify</strong> (ambos gratuitos) para tener una URL real que puedas compartir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span> Recursos Recomendados</h2>
+      <p>Estos son los mejores recursos gratuitos para aprender HTML5:</p>
+      <div class="resources">
+        <div class="resource-card">
+          <span class="tag-tipo">Documentación oficial</span>
+          <h4>MDN Web Docs</h4>
+          <p>La referencia más completa y actualizada de HTML5. Cada etiqueta tiene ejemplos interactivos. developer.mozilla.org</p>
+        </div>
+        <div class="resource-card">
+          <span class="tag-tipo">Tutorial interactivo</span>
+          <h4>freeCodeCamp</h4>
+          <p>Curso gratuito y certificado de HTML y CSS con ejercicios prácticos paso a paso. freecodecamp.org</p>
+        </div>
+        <div class="resource-card">
+          <span class="tag-tipo">Referencia rápida</span>
+          <h4>W3Schools</h4>
+          <p>Guía con ejemplos editables en línea, perfecta para consultar etiquetas y atributos rápidamente. w3schools.com</p>
+        </div>
+        <div class="resource-card">
+          <span class="tag-tipo">Editor en línea</span>
+          <h4>CodePen</h4>
+          <p>Escribe HTML, CSS y JS en el navegador y ve el resultado al instante. Ideal para experimentar. codepen.io</p>
+        </div>
+        <div class="resource-card">
+          <span class="tag-tipo">Video · Español</span>
+          <h4>Fazt Code</h4>
+          <p>Canal de YouTube con tutoriales de HTML5 en español, actualizados y bien explicados para principiantes.</p>
+        </div>
+        <div class="resource-card">
+          <span class="tag-tipo">Práctica de proyectos</span>
+          <h4>Frontend Mentor</h4>
+          <p>Desafíos reales de diseño web para practicar HTML y CSS con proyectos que puedes agregar a tu portafolio. frontendmentor.io</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Guía de Aprendizaje — Desarrollo Web</p>
+    <p>Fuentes: MDN · W3C · WHATWG · freeCodeCamp</p>
+  </footer>
+
+</body>
+</html>
